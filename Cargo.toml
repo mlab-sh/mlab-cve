@@ -1,0 +1,23 @@
+[package]
+name = "mlab-cve"
+version = "1.0.0"
+edition = "2021"
+description = "CLI client for vuln.mlab.sh — search CVEs from your terminal"
+license = "MIT"
+
+[[bin]]
+name = "mlab-cve"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+reqwest = { version = "0.12", features = ["json", "blocking", "rustls-tls"], default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+colored = "2"
+textwrap = "0.16"
+
+[profile.release]
+strip = true
+lto = true
