@@ -43,7 +43,7 @@ sudo mv mlab-cve /usr/local/bin/
 You need a recent stable Rust toolchain (≥ 1.74). Install via [rustup](https://rustup.rs/).
 
 ```bash
-git clone https://github.com/<you>/mlab-cve.git
+git clone https://github.com/mlab-sh/mlab-cve.git
 cd mlab-cve
 cargo build --release
 ./target/release/mlab-cve --help
