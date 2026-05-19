@@ -41,6 +41,7 @@ pub struct CveItem {
 #[derive(Debug, Deserialize)]
 pub struct CveReference {
     pub url: String,
+    #[allow(dead_code)]
     pub source: String,
     #[serde(default)]
     pub tags: Vec<String>,
@@ -76,7 +77,11 @@ impl Client {
         })
     }
 
-    fn get_json<T: serde::de::DeserializeOwned>(&self, path: &str, query: &[(&str, String)]) -> Result<T> {
+    fn get_json<T: serde::de::DeserializeOwned>(
+        &self,
+        path: &str,
+        query: &[(&str, String)],
+    ) -> Result<T> {
         let url = format!("{}{}", self.base, path);
         let resp = self.http.get(&url).query(query).send()?;
         let text = resp.text()?;
@@ -85,10 +90,16 @@ impl Client {
         if let Ok(err) = serde_json::from_str::<ApiError>(&text) {
             return Err(anyhow!("API error: {}", err.error));
         }
-        serde_json::from_str::<T>(&text)
-            .map_err(|e| anyhow!("failed to parse response: {} — body: {}", e, truncate(&text, 200)))
+        serde_json::from_str::<T>(&text).map_err(|e| {
+            anyhow!(
+                "failed to parse response: {} — body: {}",
+                e,
+                truncate(&text, 200)
+            )
+        })
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn search(
         &self,
         q: &str,

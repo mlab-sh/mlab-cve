@@ -67,7 +67,11 @@ pub fn print_cve_row(c: &CveItem) {
         c.id.bright_cyan().bold(),
         score_str(c.cvss_score).bold(),
         severity_str(&c.cvss_severity),
-        c.published.split('T').next().unwrap_or(&c.published).dimmed(),
+        c.published
+            .split('T')
+            .next()
+            .unwrap_or(&c.published)
+            .dimmed(),
         kev,
         epss,
     );
@@ -100,14 +104,17 @@ pub fn print_cve_detail(c: &CveItem) {
     );
     println!("{}", bar.cyan());
 
-    field("Published",    &c.published);
-    field("Last modified",&c.last_modified);
-    field("Status",       &c.status);
+    field("Published", &c.published);
+    field("Last modified", &c.last_modified);
+    field("Status", &c.status);
     if let Some(v) = &c.cvss_vector {
         field("CVSS vector", v);
     }
     if let Some(s) = c.epss_score {
-        let pct = c.epss_percentile.map(|p| format!(" (pct {:.2})", p)).unwrap_or_default();
+        let pct = c
+            .epss_percentile
+            .map(|p| format!(" (pct {:.2})", p))
+            .unwrap_or_default();
         field("EPSS", &format!("{:.4}{}", s, pct));
     }
     if c.in_kev {
@@ -147,7 +154,10 @@ pub fn print_cve_detail(c: &CveItem) {
             println!("    • {}", p);
         }
         if c.affected_products.len() > 20 {
-            println!("    {}", format!("… {} more", c.affected_products.len() - 20).dimmed());
+            println!(
+                "    {}",
+                format!("… {} more", c.affected_products.len() - 20).dimmed()
+            );
         }
     }
 
@@ -162,7 +172,10 @@ pub fn print_cve_detail(c: &CveItem) {
             println!("    {} {}{}", "↗".cyan(), r.url, tags);
         }
         if c.references.len() > 15 {
-            println!("    {}", format!("… {} more", c.references.len() - 15).dimmed());
+            println!(
+                "    {}",
+                format!("… {} more", c.references.len() - 15).dimmed()
+            );
         }
     }
     println!("{}", bar.cyan());
