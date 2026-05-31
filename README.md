@@ -1,5 +1,7 @@
 # mlab-cve
 
+> migrated to https://github.com/mlab-sh/mlab-cli
+
 A small, fast Rust CLI to search CVEs from [vuln.mlab.sh](https://vuln.mlab.sh) right from your terminal.
 
 ```
